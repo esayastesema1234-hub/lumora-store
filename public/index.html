@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b5a35">
+<meta name="description" content="LUMORA — Clean, Care, Beauty. Explore household cleaning and personal care products.">
+<title>LUMORA | Clean • Care • Beauty</title>
+<style>
+:root {
+  --green: #0b5a35;
+  --green2: #16834a;
+  --lime: #b7d94b;
+  --ink: #173326;
+  --muted: #68796f;
+  --cream: #f7faf5;
+  --line: #e2ebe3;
+  --white: #fff;
+  --danger: #c93b3b;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; }
+button, a { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: min(1160px, 92%); margin: auto; }
+.top {
+  background: var(--green);
+  color: #eaf5ed;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.admin-bar {
+  background: #0e2e1f;
+  color: #e8f5ec;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--lime);
+  display: none;
+}
+.admin-bar.active { display: block; }
+.admin-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-badge {
+  background: var(--lime);
+  color: #123824;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.abtn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #174730;
+  color: #fff;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.abtn.primary { background: var(--lime); color: #123824; border-color: var(--lime); }
+.abtn.orders { background: #1f6b47; border-color: #b7d94b; color: #fff; }
+.abtn.danger { background: #5a1d1d; border-color: #8a2c2c; }
+
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 25px;
+  letter-spacing: -1px;
+  color: var(--green);
+}
+.mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(11, 90, 53, 0.18);
+}
+.mark svg { width: 100%; height: 100%; display: block; }
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #76917e;
+  margin-top: -3px;
+}
+nav { display: flex; gap: 22px; font-size: 14px; font-weight: 650; color: #395345; }
+nav a:hover { color: var(--green2); }
+.nav-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.pill {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 9px 13px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cart {
+  background: var(--green);
+  color: white;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero {
+  background: radial-gradient(circle at 80% 30%, #e5f4d5, transparent 32%), linear-gradient(120deg, #f5faef, #fff 65%);
+  padding: 70px 0 60px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 46px;
+}
+.eyebrow {
+  color: var(--green2);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  margin: 16px 0;
+  color: #123b28;
+}
+.hero h1 span { color: var(--green2); }
+.hero p { color: var(--muted); line-height: 1.8; max-width: 510px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-weight: 800;
+  background: var(--green);
+  color: white;
+  box-shadow: 0 8px 20px rgba(11, 90, 53, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn.secondary {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.hero-art {
+  min-height: 360px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #d7edbd, #f8fff3 55%, #c8e8dc);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 24px 16px;
+}
+.hero-art:before, .hero-art:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  width: 330px;
+  height: 330px;
+  pointer-events: none;
+}
+.hero-art:after { width: 250px; height: 250px; }
+.hero-logo { text-align: center; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.hero-emblem {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  box-shadow: 0 14px 30px rgba(11, 90, 53, 0.22);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.hero-emblem svg { width: 100%; height: 100%; display: block; }
+.hero-logo strong { display: block; font-size: 48px; letter-spacing: -2px; color: var(--green); line-height: 1.05; font-weight: 900; }
+.hero-logo em { font-style: normal; color: #42694e; letter-spacing: 2.2px; font-size: 11px; font-weight: 800; margin-top: 5px; }
+.float {
+  position: absolute;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #fff;
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green);
+  box-shadow: 0 12px 35px rgba(23, 76, 37, 0.12);
+}
+.f1 { top: 24px; left: 20px; }
+.f2 { bottom: 24px; right: 20px; }
+
+.trust { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.trust-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #587363;
+  font-size: 13px;
+  font-weight: 700;
+}
+.trust span { display: flex; align-items: center; gap: 8px; }
+
+section { padding: 68px 0; }
+.section-head { text-align: center; margin-bottom: 30px; }
+.section-head .eyebrow { margin-bottom: 8px; }
+.section-head h2 { font-size: 34px; letter-spacing: -1px; margin: 0 0 10px; color: #173c29; }
+.section-head p { color: var(--muted); margin: 0; }
+
+.categories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; }
+.cat {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 10px;
+  text-align: center;
+  background: #fff;
+  transition: 0.2s;
+}
+.cat:hover, .cat.active {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(22, 72, 42, 0.08);
+  border-color: var(--green2);
+  background: #f3faf1;
+}
+.cat .ico { font-size: 28px; margin-bottom: 8px; }
+.cat b { font-size: 13px; }
+.cat small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+.search-wrap { max-width: 520px; margin: 0 auto 18px; position: relative; }
+.search-input {
+  width: 100%;
+  padding: 12px 42px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  outline-color: var(--green2);
+  box-shadow: 0 6px 18px rgba(22, 72, 42, 0.04);
+}
+.search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: #eef5ee;
+  color: var(--green);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 12px;
+  display: none;
+}
+.search-clear.visible { display: inline-grid; place-items: center; }
+
+.filter-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.fchip {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d5749;
+}
+.fchip.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+.products { background: var(--cream); }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 16px;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.product {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.product-visual {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #edf7e5, #f8fbf6);
+  font-size: 70px;
+  position: relative;
+  overflow: hidden;
+}
+.product-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.product-visual .tag {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(11, 90, 53, 0.72);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.photo-edit-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(16, 61, 41, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.31);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  display: none;
+  z-index: 2;
+}
+.admin-mode .photo-edit-btn { display: inline-flex; align-items: center; gap: 4px; }
+
+.product-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.product-info h3 { margin: 0 0 6px; font-size: 18px; }
+.product-info p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; min-height: 40px; }
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 15px;
+  gap: 10px;
+}
+.price { font-weight: 850; color: var(--green); font-size: 15px; }
+.qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e9f4e8;
+  border-radius: 999px;
+  padding: 4px;
+}
+.qty-ctrl button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+}
+.qty-ctrl span { min-width: 20px; text-align: center; font-weight: 800; font-size: 13px; color: var(--green); }
+.add {
+  border: 0;
+  background: #e9f4e8;
+  color: var(--green);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+
+.admin-card-controls {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cfe0d2;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-mode .admin-card-controls { display: flex; }
+.price-row { display: flex; align-items: center; gap: 6px; }
+.price-row button {
+  border: 1px solid var(--line);
+  background: #f3f8f2;
+  color: var(--green);
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.price-row input {
+  width: 95px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+.del-btn {
+  border: 0;
+  background: #fdeaea;
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+.about-art {
+  background: linear-gradient(140deg, #e0f0d1, #f5fbf2);
+  border-radius: 28px;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.about-emblem {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  box-shadow: 0 16px 34px rgba(11, 90, 53, 0.2);
+  overflow: hidden;
+}
+.about-emblem svg { width: 100%; height: 100%; display: block; }
+.about-copy h2 { font-size: 35px; line-height: 1.1; margin: 12px 0; }
+.about-copy p { color: var(--muted); line-height: 1.8; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.feature { background: var(--cream); border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 750; }
+
+.contact { background: #f3f8ef; }
+.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; }
+.contact h2 { font-size: 33px; margin: 0 0 12px; }
+.contact p { color: var(--muted); line-height: 1.75; }
+.contact-card, .form-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.contact-line {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.contact-line:last-child { border-bottom: 0; }
+.social-handle { color: var(--green2); font-weight: 700; font-size: 13px; word-break: break-word; }
+.social-handle:hover { text-decoration: underline; }
+.info-banner {
+  background: #f4faf3;
+  border: 1px solid #cfe3d1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #254b37;
+  margin-top: 12px;
+  line-height: 1.55;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12px; font-weight: 800; color: #45614f; }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: #fff;
+  outline-color: #7dbb84;
+  width: 100%;
+}
+.field textarea { min-height: 70px; resize: vertical; }
+
+.payment-box { background: #f7fbf5; border: 1px solid #cfe3d1; border-radius: 14px; padding: 14px; margin-bottom: 6px; }
+.pay-account-note {
+  background: #ffffff;
+  border: 1px dashed #9fc8a7;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: #173c29;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pay-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pay-options label {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.paid-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f6ea;
+  border: 1px solid #a6d6b0;
+  color: #0b5a35;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+.paid-check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #0b5a35; }
+.pay-photo-preview {
+  margin-top: 8px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+}
+.pay-photo-preview.active { display: flex; }
+.pay-photo-preview img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
+.order-list-box { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.order-item-row:last-child { margin-bottom: 0; }
+.remove-item-btn {
+  border: 0;
+  background: #fdeaea;
+  color: var(--danger);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.empty-order-note { font-size: 12px; color: var(--muted); padding: 4px; }
+.summary-box {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  color: var(--green);
+}
+
+footer { background: #103d29; color: #e8f3e9; padding: 38px 0 20px; }
+.foot { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+.foot .brand { color: #fff; }
+.foot p { color: #c4d8ca; font-size: 13px; max-width: 380px; line-height: 1.7; }
+.footlinks { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 25px;
+  padding-top: 17px;
+  color: #b9d0c0;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  background: #b9df61;
+  color: #173b25;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  font-size: 11px;
+  margin-left: 4px;
+}
+.notice { font-size: 12px; color: #556e5e; margin-top: 10px; line-height: 1.5; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 21, 0.52);
+  display: none;
+  place-items: center;
+  z-index: 50;
+  padding: 16px;
+}
+.modal.open { display: grid; }
+.modal-box {
+  background: #fff;
+  border-radius: 22px;
+  width: min(560px, 100%);
+  padding: 24px;
+  border: 1px solid var(--line);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-head h3 { margin: 0; font-size: 20px; color: var(--green); }
+.close-x { border: 0; background: #f1f6f2; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; }
+
+.order-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fafdf9;
+  font-size: 13px;
+}
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #e6f4ea;
+  color: var(--green);
+}
+
+@media (max-width: 850px) {
+  nav { display: none; }
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero { padding: 48px 0; }
+  .hero-art { min-height: 290px; }
+  .categories { grid-template-columns: repeat(3, 1fr); }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .nav { height: 65px; gap: 8px; }
+  .brand { font-size: 20px; gap: 8px; }
+  .brand small { font-size: 8px; letter-spacing: 1.3px; }
+  .nav-actions .pill { padding: 8px 11px; font-size: 12px; }
+  .hero h1 { letter-spacing: -2px; }
+  .hero-art {
+    min-height: auto;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .float { position: static; padding: 8px 14px; font-size: 11px; box-shadow: 0 6px 18px rgba(23, 76, 37, 0.08); }
+  .hero-emblem { width: 102px; height: 102px; }
+  .hero-logo strong { font-size: 38px; }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .section-head h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top" data-en="A fresh way to clean, care and feel good" data-am="ንጽህና፣ እንክብካቤና ውበት በአንድ ቦታ">A fresh way to clean, care and feel good</div>
+
+<div class="admin-bar" id="adminBar">
+  <div class="wrap admin-bar-inner">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="admin-badge" id="roleBadge">OWNER MODE</span>
+      <span style="font-size:12px;color:#b7d94b;font-weight:700" id="dbStatus">● Netlify + Turso Cloud</span>
+    </div>
+    <div class="admin-actions">
+      <button type="button" class="abtn primary" id="openAddModalBtn" data-en="＋ Add Product" data-am="＋ አዲስ ምርት ጨምር">＋ Add Product</button>
+      <button type="button" class="abtn orders" id="openOrdersBtn" data-en="📦 Customer Orders" data-am="📦 የደንበኞች ትዕዛዝ">📦 Customer Orders</button>
+      <button type="button" class="abtn" id="openSettingsBtn" data-en="📞 Settings & PIN" data-am="📞 የንግድ መረጃ እና PIN">📞 Settings & PIN</button>
+      <button type="button" class="abtn danger" id="logoutAdminBtn" data-en="Lock Admin" data-am="ዝጋ (Lock)">Lock Admin</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+      <span class="mark">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LUMORA Emblem">
+          <defs><path id="lumoraTopArc" d="M 34 126 A 86 86 0 1 1 206 126" /></defs>
+          <circle cx="120" cy="120" r="112" fill="#0b5a35" />
+          <circle cx="120" cy="120" r="98" fill="none" stroke="#b7d94b" stroke-width="4.5" />
+          <text fill="#eaf5ed" font-size="21" font-weight="900" letter-spacing="4.5">
+            <textPath href="#lumoraTopArc" startOffset="50%" text-anchor="middle">LUMORA</textPath>
+          </text>
+          <path d="M120 82 C152 108, 160 144, 120 184 C80 144, 88 108, 120 82 Z" fill="#b7d94b" />
+          <path d="M120 102 C135 123, 138 144, 120 168" fill="none" stroke="#0b5a35" stroke-width="5" stroke-linecap="round" />
+          <path d="M120 131 C107 123, 102 116, 100 109" fill="none" stroke="#0b5a35" stroke-width="3.8" stroke-linecap="round" />
+          <circle cx="156" cy="96" r="7.5" fill="#b7d94b" />
+          <circle cx="167" cy="111" r="4.2" fill="#eaf5ed" />
+        </svg>
+      </span>
+      <span>LUMORA<small>CLEAN • CARE • BEAUTY</small></span>
+    </a>
+    <nav>
+      <a href="#home" data-en="Home" data-am="መነሻ">Home</a>
+      <a href="#products" data-en="Products" data-am="ምርቶች">Products</a>
+      <a href="#about" data-en="About" data-am="ስለ እኛ">About</a>
+      <a href="#contact" data-en="Contact" data-am="ያግኙን">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="pill" id="langBtn">አማ</button>
+      <button type="button" class="pill cart" id="navCartBtn"><span data-en="Order" data-am="ትዕዛዝ">Order</span> <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-en="WELCOME TO LUMORA" data-am="ወደ LUMORA እንኳን በደህና መጡ">WELCOME TO LUMORA</div>
+        <h1 data-en="Everyday clean.<br><span>Everyday care.</span>" data-am="የዕለት ንጽህና።<br><span>የዕለት እንክብካቤ።</span>">Everyday clean.<br><span>Everyday care.</span></h1>
+        <p data-en="Start by exploring our range below, add items to your cart, upload payment proof above your order summary, and send your order directly via WhatsApp." data-am="ከታች ያሉትን ምርቶች በመመልከት ይጀምሩ፤ ምርቶችን በማከል የክፍያ ማስረጃ ፎቶ ያስገቡና ትዕዛዝዎን በቀጥታ በWhatsApp ይላኩ።">Start by exploring our range below, add items to your cart, upload payment proof above your order summary, and send your order directly via WhatsApp.</p>
+        <div class="actions">
+          <a class="btn" href="#products" data-en="Start shopping →" data-am="ግዢ ይጀምሩ →">Start shopping →</a>
+          <a class="btn secondary" href="#about" data-en="About LUMORA" data-am="ስለ LUMORA">About LUMORA</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="float f1" data-en="CLEAN • CARE • BEAUTY" data-am="ንጽህና • እንክብካቤ • ውበት">CLEAN • CARE • BEAUTY</div>
+        <div class="hero-logo">
+          <div class="hero-emblem">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LUMORA Emblem">
+              <defs><path id="lumoraTopArc2" d="M 34 126 A 86 86 0 1 1 206 126" /></defs>
+              <circle cx="120" cy="120" r="112" fill="#0b5a35" />
+              <circle cx="120" cy="120" r="98" fill="none" stroke="#b7d94b" stroke-width="4.5" />
+              <text fill="#eaf5ed" font-size="21" font-weight="900" letter-spacing="4.5">
+                <textPath href="#lumoraTopArc2" startOffset="50%" text-anchor="middle">LUMORA</textPath>
+              </text>
+              <path d="M120 82 C152 108, 160 144, 120 184 C80 144, 88 108, 120 82 Z" fill="#b7d94b" />
+              <path d="M120 102 C135 123, 138 144, 120 168" fill="none" stroke="#0b5a35" stroke-width="5" stroke-linecap="round" />
+              <path d="M120 131 C107 123, 102 116, 100 109" fill="none" stroke="#0b5a35" stroke-width="3.8" stroke-linecap="round" />
+              <circle cx="156" cy="96" r="7.5" fill="#b7d94b" />
+              <circle cx="167" cy="111" r="4.2" fill="#eaf5ed" />
+            </svg>
+          </div>
+          <strong>LUMORA</strong>
+          <em>CLEAN • CARE • BEAUTY</em>
+        </div>
+        <div class="float f2" data-en="Your everyday essentials" data-am="የዕለት ተዕለት አስፈላጊ ምርቶች">Your everyday essentials</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-row">
+      <span>✦ <b data-en="Everyday essentials" data-am="የዕለት አስፈላጊ ምርቶች">Everyday essentials</b></span>
+      <span>♧ <b data-en="Home & personal care" data-am="የቤትና የግል እንክብካቤ">Home & personal care</b></span>
+      <span>⌁ <b data-en="Easy WhatsApp ordering" data-am="ቀላል የWhatsApp ትዕዛዝ">Easy WhatsApp ordering</b></span>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-en="OUR RANGE" data-am="የምርት ዓይነቶቻችን">OUR RANGE</div>
+        <h2 data-en="Care for every corner of life" data-am="ለሕይወት ሁሉ እንክብካቤ">Care for every corner of life</h2>
+        <p data-en="Tap a category to filter products." data-am="ምርቶችን ለመለየት አንዱን ዘርፍ ይጫኑ።">Tap a category to filter products.</p>
+      </div>
+      <div class="categories" id="categoryCards">
+        <div class="cat" data-cat="liquid"><div class="ico">🧴</div><b data-en="Liquid cleaners" data-am="ፈሳሽ ማጽጃዎች">Liquid cleaners</b><small>Liquid</small></div>
+        <div class="cat" data-cat="powder"><div class="ico">🥣</div><b data-en="Powder products" data-am="የዱቄት ምርቶች">Powder products</b><small>Powder</small></div>
+        <div class="cat" data-cat="soap"><div class="ico">🧼</div><b data-en="Bar soap" data-am="ደረቅ ሳሙና">Bar soap</b><small>Soap</small></div>
+        <div class="cat" data-cat="lotion"><div class="ico">🫧</div><b data-en="Lotion" data-am="ሎሽን">Lotion</b><small>Body care</small></div>
+        <div class="cat" data-cat="shampoo"><div class="ico">🧴</div><b data-en="Shampoo" data-am="ሻምፖ">Shampoo</b><small>Hair care</small></div>
+        <div class="cat" data-cat="bleach"><div class="ico">✨</div><b data-en="Bleach" data-am="በረኪና">Bleach</b><small>Cleaning</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-en="SHOP LUMORA" data-am="LUMORA ይግዙ">SHOP LUMORA</div>
+        <h2 data-en="Explore our products" data-am="ምርቶቻችንን ይመልከቱ">Explore our products</h2>
+        <p data-en="Search or choose items and quantities to add to your order." data-am="ምርት ይፈልጉ ወይም ወደ ትዕዛዝዎ ለመጨመር ምርቶችን እና ብዛታቸውን ይምረጡ።">Search or choose items and quantities to add to your order.</p>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search products... / ምርት ይፈልጉ..." aria-label="Search products">
+        <button type="button" id="clearSearchBtn" class="search-clear" title="Clear search">✕</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="fchip active" data-filter="all" data-en="All Products" data-am="ሁሉም ምርቶች">All Products</button>
+        <button type="button" class="fchip" data-filter="liquid" data-en="Liquid" data-am="ፈሳሽ">Liquid</button>
+        <button type="button" class="fchip" data-filter="powder" data-en="Powder" data-am="ዱቄት">Powder</button>
+        <button type="button" class="fchip" data-filter="soap" data-en="Bar Soap" data-am="ደረቅ ሳሙና">Bar Soap</button>
+        <button type="button" class="fchip" data-filter="lotion" data-en="Lotion" data-am="ሎሽን">Lotion</button>
+        <button type="button" class="fchip" data-filter="shampoo" data-en="Shampoo" data-am="ሻምፖ">Shampoo</button>
+        <button type="button" class="fchip" data-filter="bleach" data-en="Bleach" data-am="በረኪና">Bleach</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <input type="file" id="hiddenPhotoInput" accept="image/*" style="display:none">
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-art">
+        <div class="about-emblem">
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LUMORA Emblem">
+            <defs><path id="lumoraTopArc3" d="M 34 126 A 86 86 0 1 1 206 126" /></defs>
+            <circle cx="120" cy="120" r="112" fill="#0b5a35" />
+            <circle cx="120" cy="120" r="98" fill="none" stroke="#b7d94b" stroke-width="4.5" />
+            <text fill="#eaf5ed" font-size="21" font-weight="900" letter-spacing="4.5">
+              <textPath href="#lumoraTopArc3" startOffset="50%" text-anchor="middle">LUMORA</textPath>
+            </text>
+            <path d="M120 82 C152 108, 160 144, 120 184 C80 144, 88 108, 120 82 Z" fill="#b7d94b" />
+            <path d="M120 102 C135 123, 138 144, 120 168" fill="none" stroke="#0b5a35" stroke-width="5" stroke-linecap="round" />
+            <path d="M120 131 C107 123, 102 116, 100 109" fill="none" stroke="#0b5a35" stroke-width="3.8" stroke-linecap="round" />
+            <circle cx="156" cy="96" r="7.5" fill="#b7d94b" />
+            <circle cx="167" cy="111" r="4.2" fill="#eaf5ed" />
+          </svg>
+        </div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow" data-en="ABOUT LUMORA" data-am="ስለ LUMORA">ABOUT LUMORA</div>
+        <h2 data-en="Clean • Care • Beauty" data-am="ንጽህና • እንክብካቤ • ውበት">Clean • Care • Beauty</h2>
+        <p data-en="LUMORA brings together household cleaning and personal care products for everyday life. Our goal is to make it simple for customers to discover our range and connect with us." data-am="LUMORA የቤት ንጽህናና የግል እንክብካቤ ምርቶችን በአንድ ብራንድ ያቀርባል። ዓላማችን ደንበኞች ምርቶቻችንን በቀላሉ እንዲያውቁና እንዲያገኙን ማድረግ ነው።">LUMORA brings together household cleaning and personal care products for everyday life. Our goal is to make it simple for customers to discover our range and connect with us.</p>
+        <div class="features">
+          <div class="feature">✓ <span data-en="A growing product range" data-am="እያደገ የሚሄድ የምርት ዝርዝር">A growing product range</span></div>
+          <div class="feature">✓ <span data-en="Simple WhatsApp ordering" data-am="ቀላል የWhatsApp ትዕዛዝ">Simple WhatsApp ordering</span></div>
+          <div class="feature">✓ <span data-en="Customer connection" data-am="ከደንበኞች ጋር ግንኙነት">Customer connection</span></div>
+          <div class="feature">✓ <span data-en="English & Amharic" data-am="እንግሊዝኛና አማርኛ">English & Amharic</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow" data-en="LET'S CONNECT" data-am="እንገናኝ">LET'S CONNECT</div>
+        <h2 data-en="Place your order" data-am="ትዕዛዝዎን ያስገቡ">Place your order</h2>
+        <p data-en="Welcome! Add products above, complete payment and upload your payment photo, review or remove items with ✕, and send via WhatsApp." data-am="እንኳን ደህና መጡ! ከላይ ምርቶችን ይጨምሩ፣ ክፍያ ፈጽመው የክፍያ ፎቶ ይጫኑ፣ በትዕዛዝ ውስጥ ያሉትን በ✕ ያጥፉና በWhatsApp ይላኩ።">Welcome! Add products above, complete payment and upload your payment photo, review or remove items with ✕, and send via WhatsApp.</p>
+        <div class="contact-card">
+          <div class="contact-line">
+            <span>💬 <b>WhatsApp:</b></span>
+            <a class="social-handle" id="contactWhatsappLink" href="#contact" target="_blank" rel="noopener noreferrer">Set WhatsApp</a>
+          </div>
+          <div class="contact-line">
+            <span>✈️ <b>Telegram:</b></span>
+            <a class="social-handle" id="contactTelegramLink" href="https://t.me/your_lumora_channel" target="_blank" rel="noopener noreferrer">@your_lumora_channel</a>
+          </div>
+          <div class="contact-line">
+            <span>📸 <b>Instagram:</b></span>
+            <a class="social-handle" id="contactInstagramLink" href="https://instagram.com/your_lumora_page" target="_blank" rel="noopener noreferrer">@your_lumora_page</a>
+          </div>
+          <div class="contact-line">
+            <span>▶️ <b>YouTube:</b></span>
+            <a class="social-handle" id="contactYoutubeLink" href="https://youtube.com/@your_lumora_channel" target="_blank" rel="noopener noreferrer">@your_lumora_channel</a>
+          </div>
+          <div class="contact-line">
+            <span>📘 <b>Facebook:</b></span>
+            <a class="social-handle" id="contactFacebookLink" href="https://facebook.com/your_lumora_page" target="_blank" rel="noopener noreferrer">LUMORA Official</a>
+          </div>
+          <div class="contact-line">
+            <span>✉️ <b>Gmail:</b></span>
+            <a class="social-handle" id="contactGmailLink" href="mailto:lumora.care@gmail.com">lumora.care@gmail.com</a>
+          </div>
+          <div class="contact-line">
+            <span>📍 <b data-en="Location:" data-am="አድራሻ፦">Location:</b> <span id="displayLocation">Addis Ababa, Ethiopia</span></span>
+          </div>
+          <div class="info-banner" id="contactDeliveryInfo">🚚 Delivery: Same-day dispatch in Addis Ababa.</div>
+        </div>
+      </div>
+
+      <form class="form-card" id="orderForm">
+        <div class="form-grid">
+          <div class="field full">
+            <div class="notice" style="margin-top:0;background:#f4faf3;padding:10px 12px;border-radius:10px;border:1px solid var(--line)" data-en="Starter Guide: 1) Add items from Products  2) Choose payment, upload payment photo & mark paid  3) Remove any item with ✕ if needed  4) Submit Order." data-am="መነሻ መመሪያ፦ 1) ከምርቶች ይጨምሩ  2) የክፍያ ዘዴ ይምረጡ፣ የክፍያ ፎቶ ይጫኑና እንደተከፈለ ያረጋግጡ  3) የሚቀነስ ካለ በ✕ ያጥፉ  4) ትዕዛዝ ይላኩ።">Starter Guide: 1) Add items from Products  2) Choose payment, upload payment photo & mark paid  3) Remove any item with ✕ if needed  4) Submit Order.</div>
+          </div>
+
+          <div class="field"><label data-en="Full name" data-am="ሙሉ ስም">Full name</label><input required id="customer" placeholder="Your name / ስም"></div>
+          <div class="field"><label data-en="Phone number" data-am="ስልክ ቁጥር">Phone number</label><input required id="phone" type="tel" placeholder="+251..."></div>
+
+          <div class="field full">
+            <div class="payment-box">
+              <label style="margin-bottom:8px;display:block" data-en="Payment method, photo & confirmation" data-am="የክፍያ ዘዴ፣ የክፍያ ፎቶ እና ማረጋገጫ">Payment method, photo & confirmation</label>
+              <div class="pay-account-note" id="displayPaymentAccounts">💳 Telebirr / Bank: Set in Settings</div>
+              <div class="pay-options">
+                <label><input type="radio" name="payment" value="Telebirr" required> Telebirr</label>
+                <label><input type="radio" name="payment" value="Bank transfer"> Bank transfer</label>
+                <label><input type="radio" name="payment" value="Cash on delivery"> Cash on delivery</label>
+              </div>
+              <div style="margin-top:8px">
+                <label for="paymentPhoto" style="font-size:11px;font-weight:800;color:#45614f;display:block;margin-bottom:4px" data-en="Upload Payment Screenshot / Photo (የክፍያ ፎቶ ይጫኑ)" data-am="የክፍያ ስክሪንሾት / ፎቶ ይጫኑ (Payment Photo)">Upload Payment Screenshot / Photo (የክፍያ ፎቶ ይጫኑ)</label>
+                <input type="file" id="paymentPhoto" accept="image/*">
+                <div class="pay-photo-preview" id="paymentPhotoPreview">
+                  <img id="paymentPhotoImg" src="" alt="Payment preview">
+                  <span id="paymentPhotoName" style="font-size:12px;font-weight:700;color:#173326"></span>
+                </div>
+              </div>
+              <div style="margin-top:8px">
+                <input id="paymentRef" placeholder="Transaction reference / ID (optional)">
+              </div>
+              <label class="paid-check-row">
+                <input type="checkbox" id="paidConfirmCheckbox" required>
+                <span data-en="Mark as Paid (ክፍያ መፈጸሙን አረጋግጣለሁ)" data-am="ክፍያ መፈጸሙን አረጋግጣለሁ (Mark as Paid)">Mark as Paid (ክፍያ መፈጸሙን አረጋግጣለሁ)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label data-en="Your order items (tap ✕ to remove)" data-am="የትዕዛዝ ምርቶች (ለማጥፋት ✕ ይጫኑ)">Your order items (tap ✕ to remove)</label>
+            <div class="order-list-box" id="orderItemsList">
+              <div class="empty-order-note" id="emptyOrderNote" data-en="No items added yet. Click + Add on any product above or type manually below." data-am="ገና ምርት አልተጨመረም። ከላይ ባሉት ምርቶች + ጨምር ይጫኑ ወይም ከታች ይጻፉ።">No items added yet. Click + Add on any product above or type manually below.</div>
+            </div>
+            <textarea id="orderItems" placeholder="Manual order notes or extra items (optional)..." style="min-height:56px"></textarea>
+          </div>
+
+          <div class="field full">
+            <div class="summary-box">
+              <span data-en="Estimated Total:" data-am="ጠቅላላ ዋጋ፦">Estimated Total:</span>
+              <span id="orderTotal">0 ETB</span>
+            </div>
+          </div>
+
+          <div class="field full"><label data-en="Delivery address / notes" data-am="የማድረሻ አድራሻ / ማስታወሻ">Delivery address / notes</label><input id="address" placeholder="Area, street, additional notes"></div>
+          <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="submitOrderBtn" style="flex:1" data-en="📲 Submit Order & Send WhatsApp" data-am="📲 ትዕዛዝ መዝግብና በWhatsApp ላክ">📲 Submit Order & Send WhatsApp</button>
+            <button class="btn secondary" type="button" id="downloadReceiptBtn" data-en="📄 Download Receipt" data-am="📄 ደረሰኝ አውርድ">📄 Download Receipt</button>
+          </div>
+          <div class="field full"><div class="notice" id="formMessage" aria-live="polite"></div></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home">
+          <span class="mark">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LUMORA Emblem">
+              <defs><path id="lumoraTopArc4" d="M 34 126 A 86 86 0 1 1 206 126" /></defs>
+              <circle cx="120" cy="120" r="112" fill="#0b5a35" />
+              <circle cx="120" cy="120" r="98" fill="none" stroke="#b7d94b" stroke-width="4.5" />
+              <text fill="#eaf5ed" font-size="21" font-weight="900" letter-spacing="4.5">
+                <textPath href="#lumoraTopArc4" startOffset="50%" text-anchor="middle">LUMORA</textPath>
+              </text>
+              <path d="M120 82 C152 108, 160 144, 120 184 C80 144, 88 108, 120 82 Z" fill="#b7d94b" />
+              <path d="M120 102 C135 123, 138 144, 120 168" fill="none" stroke="#0b5a35" stroke-width="5" stroke-linecap="round" />
+              <path d="M120 131 C107 123, 102 116, 100 109" fill="none" stroke="#0b5a35" stroke-width="3.8" stroke-linecap="round" />
+              <circle cx="156" cy="96" r="7.5" fill="#b7d94b" />
+              <circle cx="167" cy="111" r="4.2" fill="#eaf5ed" />
+            </svg>
+          </span>
+          <span>LUMORA<small>CLEAN • CARE • BEAUTY</small></span>
+        </a>
+        <p data-en="Everyday cleaning and personal care essentials. Thank you for choosing LUMORA." data-am="የዕለት ተዕለት የንጽህናና የግል እንክብካቤ ምርቶች። LUMORAን ስለመረጡ እናመሰግናለን።">Everyday cleaning and personal care essentials. Thank you for choosing LUMORA.</p>
+      </div>
+      <div class="footlinks">
+        <a href="#products" data-en="Products" data-am="ምርቶች">Products</a>
+        <a href="#about" data-en="About" data-am="ስለ እኛ">About</a>
+        <a href="#contact" data-en="Contact" data-am="ያግኙን">Contact</a>
+        <a id="footerTelegramLink" href="https://t.me/your_lumora_channel" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a id="footerInstagramLink" href="https://instagram.com/your_lumora_page" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="footerYoutubeLink" href="https://youtube.com/@your_lumora_channel" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a id="footerFacebookLink" href="https://facebook.com/your_lumora_page" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="footerGmailLink" href="mailto:lumora.care@gmail.com">Gmail</a>
+      </div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> LUMORA. All rights reserved.</span><span>Clean • Care • Beauty</span></div>
+  </div>
+</footer>
+
+<!-- Add Product Modal -->
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-en="Add New Product" data-am="አዲስ ምርት ጨምር">Add New Product</h3>
+      <button type="button" class="close-x" id="closeAddModal">✕</button>
+    </div>
+    <form id="addProductForm">
+      <div class="field"><label>Product Name (English)</label><input id="newNameEn" required placeholder="e.g. Dishwashing Liquid 1L"></div>
+      <div class="field"><label>የምርት ስም (አማርኛ)</label><input id="newNameAm" required placeholder="ለምሳሌ፡ የዕቃ ማጠቢያ ፈሳሽ 1 ሊትር"></div>
+      <div class="field">
+        <label>Category / ዘርፍ</label>
+        <select id="newCat">
+          <option value="liquid">Liquid Cleaners / ፈሳሽ ማጽጃ</option>
+          <option value="powder">Powder / ዱቄት</option>
+          <option value="soap">Bar Soap / ደረቅ ሳሙና</option>
+          <option value="lotion">Lotion / ሎሽን</option>
+          <option value="shampoo">Shampoo / ሻምፖ</option>
+          <option value="bleach">Bleach / በረኪና</option>
+        </select>
+      </div>
+      <div class="field"><label>Price (ETB) / ዋጋ (ብር)</label><input id="newPrice" type="number" min="0" required value="150"></div>
+      <div class="field"><label>Description (English)</label><input id="newDescEn" placeholder="Short description"></div>
+      <div class="field"><label>መግለጫ (አማርኛ)</label><input id="newDescAm" placeholder="አጭር መግለጫ"></div>
+      <div class="field"><label>Product Image / የምርት ምስል</label><input id="newPhotoFile" type="file" accept="image/*"></div>
+      <button class="btn" type="submit" style="width:100%" data-en="Save Product" data-am="ምርቱን አስቀምጥ">Save Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-en="Business Settings & Admin PINs" data-am="የንግድ መረጃ እና የPIN ቅንብር">Business Settings & Admin PINs</h3>
+      <button type="button" class="close-x" id="closeSettingsModal">✕</button>
+    </div>
+    <form id="settingsForm">
+      <div class="field"><label>WhatsApp Number (with country code)</label><input id="setWhatsapp" placeholder="+2519..."></div>
+      <div class="field"><label>Telegram (@username or https://t.me/...)</label><input id="setTelegram"></div>
+      <div class="field"><label>Instagram (@username or URL)</label><input id="setInstagram"></div>
+      <div class="field"><label>YouTube (@handle or URL)</label><input id="setYoutube"></div>
+      <div class="field"><label>Facebook (Page name or URL)</label><input id="setFacebook"></div>
+      <div class="field"><label>Business Gmail</label><input id="setEmail"></div>
+      <div class="field"><label>Business Location</label><input id="setLocation"></div>
+      <div class="field"><label>Payment Account Info (Telebirr / Bank)</label><input id="setPaymentAccounts"></div>
+      <div class="field"><label>Delivery Info</label><input id="setDeliveryInfo"></div>
+      <div class="field"><label>New Owner PIN (leave blank to keep current)</label><input id="setOwnerPin" maxlength="8" placeholder="••••"></div>
+      <div class="field"><label>New Co-Admin PIN (leave blank to keep current)</label><input id="setCoAdminPin" maxlength="8" placeholder="••••"></div>
+      <button class="btn" type="submit" style="width:100%" data-en="Save Settings" data-am="አስቀምጥ">Save Settings</button>
+    </form>
+  </div>
+</div>
+
+<!-- Customer Orders Modal -->
+<div class="modal" id="ordersModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-en="Customer Orders (Turso Cloud)" data-am="የደንበኞች ትዕዛዝ ዝርዝር">Customer Orders (Turso Cloud)</h3>
+      <button type="button" class="close-x" id="closeOrdersModal">✕</button>
+    </div>
+    <div id="ordersContainer">Loading orders...</div>
+  </div>
+</div>
+
+<!-- Admin PIN Modal -->
+<div class="modal" id="pinModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-en="Admin Access" data-am="የአስተዳዳሪ መግቢያ">Admin Access</h3>
+      <button type="button" class="close-x" id="closePinModal">✕</button>
+    </div>
+    <form id="pinForm">
+      <div class="field">
+        <label data-en="Enter Admin PIN" data-am="የአስተዳዳሪ PIN ያስገቡ">Enter Admin PIN</label>
+        <input type="password" id="pinInput" required placeholder="••••">
+      </div>
+      <div class="notice" id="pinError" style="color:var(--danger);margin-bottom:10px;"></div>
+      <button class="btn" type="submit" style="width:100%" data-en="Unlock" data-am="ክፈት">Unlock</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SECRET_ADMIN_HASH = "#lumora-staff";
+
+let state = {
+  settings: {
+    whatsapp: "",
+    telegram: "@your_lumora_channel",
+    instagram: "@your_lumora_page",
+    youtube: "@your_lumora_channel",
+    facebook: "LUMORA Official",
+    email: "lumora.care@gmail.com",
+    location: "Addis Ababa, Ethiopia",
+    paymentAccounts: "Telebirr / Bank: Set in Settings",
+    deliveryInfo: "Same-day dispatch in Addis Ababa."
+  },
+  products: []
+};
+
+let lang = "en";
+let activeFilter = "all";
+let searchQuery = "";
+let cart = {};
+let adminRole = null;
+let currentAdminPin = "";
+let editingPhotoId = null;
+let paymentPhotoFileName = "";
+let paymentPhotoDataUrl = "";
+
+// Helper to compress uploaded images into a compact data URL for Turso
+function fileToCompressedDataUrl(file, maxWidth = 800, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadStoreFromBackend() {
+  try {
+    const res = await fetch('/api/store');
+    if (!res.ok) throw new Error('Failed to load store');
+    const data = await res.json();
+    state.settings = {
+      whatsapp: data.settings.whatsapp || "",
+      telegram: data.settings.telegram || "@your_lumora_channel",
+      instagram: data.settings.instagram || "@your_lumora_page",
+      youtube: data.settings.youtube || "@your_lumora_channel",
+      facebook: data.settings.facebook || "LUMORA Official",
+      email: data.settings.email || "lumora.care@gmail.com",
+      location: data.settings.location || "Addis Ababa, Ethiopia",
+      paymentAccounts: data.settings.payment_accounts || "Telebirr / Bank: Set in Settings",
+      deliveryInfo: data.settings.delivery_info || "Same-day dispatch in Addis Ababa."
+    };
+    state.products = data.products || [];
+    applySettings();
+    renderProducts();
+    syncCart();
+  } catch (err) {
+    console.error("Backend load error:", err);
+  }
+}
+
+function formatWhatsappContact(rawNumber) {
+  const trimmed = (rawNumber || "").trim();
+  const digits = trimmed.replace(/\D/g, "");
+  if (!digits) return { display: "", url: "#contact" };
+  const display = trimmed.startsWith("+") ? trimmed : `+${digits}`;
+  return { display, url: `https://wa.me/${digits}` };
+}
+
+function normalizeSocialUrl(rawValue, platform) {
+  const val = (rawValue || "").trim();
+  if (!val) return "#contact";
+  if (/^https?:\/\//i.test(val)) return val;
+  const cleanHandle = val.replace(/^@+/, "");
+  switch (platform) {
+    case "telegram": return `https://t.me/${cleanHandle}`;
+    case "instagram": return `https://instagram.com/${cleanHandle}`;
+    case "youtube": return `https://youtube.com/@${cleanHandle}`;
+    case "facebook": return `https://facebook.com/${encodeURIComponent(cleanHandle)}`;
+    default: return "#contact";
+  }
+}
+
+function applySettings() {
+  const s = state.settings;
+  const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  const setLink = (id, label, href) => { const el = document.getElementById(id); if (el) { el.textContent = label; el.href = href; } };
+
+  const wa = formatWhatsappContact(s.whatsapp);
+  const waEl = document.getElementById("contactWhatsappLink");
+  if (waEl) {
+    if (wa.display) {
+      waEl.textContent = wa.display;
+      waEl.href = wa.url;
+      waEl.style.display = "";
+    } else {
+      waEl.style.display = "none";
+    }
+  }
+
+  const tgUrl = normalizeSocialUrl(s.telegram, "telegram");
+  setLink("contactTelegramLink", s.telegram, tgUrl);
+  setLink("footerTelegramLink", "Telegram", tgUrl);
+
+  const igUrl = normalizeSocialUrl(s.instagram, "instagram");
+  setLink("contactInstagramLink", s.instagram, igUrl);
+  setLink("footerInstagramLink", "Instagram", igUrl);
+
+  const ytUrl = normalizeSocialUrl(s.youtube, "youtube");
+  setLink("contactYoutubeLink", s.youtube, ytUrl);
+  setLink("footerYoutubeLink", "YouTube", ytUrl);
+
+  const fbUrl = normalizeSocialUrl(s.facebook, "facebook");
+  setLink("contactFacebookLink", s.facebook, fbUrl);
+  setLink("footerFacebookLink", "Facebook", fbUrl);
+
+  const mailHref = `mailto:${s.email}`;
+  setLink("contactGmailLink", s.email, mailHref);
+  setLink("footerGmailLink", "Gmail", mailHref);
+
+  setText("displayLocation", s.location);
+  setText("displayPaymentAccounts", `💳 ${s.paymentAccounts}`);
+  setText("contactDeliveryInfo", `🚚 ${s.deliveryInfo}`);
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = state.products.filter(p => {
+    const matchesCat = activeFilter === "all" || p.cat === activeFilter;
+    const matchesSearch = !q ||
+      (p.name || "").toLowerCase().includes(q) ||
+      (p.am || "").toLowerCase().includes(q) ||
+      (p.desc || "").toLowerCase().includes(q) ||
+      (p.amd || "").toLowerCase().includes(q) ||
+      (p.cat || "").toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">${lang === "en" ? "No products match your search." : "በፍለጋዎ መሰረት የተገኘ ምርት የለም።"}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
+    const qty = cart[p.id] || 0;
+    const visual = p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.icon || "🧴");
+    return `<article class="product">
+      <div class="product-visual">
+        ${visual}
+        <button type="button" class="photo-edit-btn" onclick="triggerPhotoUpload(${p.id})">📷 ${lang === "en" ? "Change Photo" : "ምስል ቀይር"}</button>
+        <span class="tag">LUMORA</span>
+      </div>
+      <div class="product-info">
+        <h3>${lang === "en" ? p.name : p.am}</h3>
+        <p>${lang === "en" ? p.desc : p.amd}</p>
+        <div class="product-bottom">
+          <span class="price">${p.price} ${lang === "en" ? "ETB" : "ብር"}</span>
+          ${qty > 0
+            ? `<div class="qty-ctrl"><button type="button" onclick="updateQty(${p.id},-1)">−</button><span>${qty}</span><button type="button" onclick="updateQty(${p.id},1)">+</button></div>`
+            : `<button type="button" class="add" onclick="updateQty(${p.id},1)">${lang === "en" ? "＋ Add" : "＋ ጨምር"}</button>`
+          }
+        </div>
+        <div class="admin-card-controls">
+          <div class="price-row">
+            <button type="button" onclick="adjustPrice(${p.id},-10)">−10</button>
+            <input type="number" value="${p.price}" onchange="setExactPrice(${p.id}, this.value)">
+            <button type="button" onclick="adjustPrice(${p.id},10)">+10</button>
+          </div>
+          ${adminRole === "owner" ? `<button type="button" class="del-btn" onclick="deleteProduct(${p.id})">🗑️ ${lang === "en" ? "Delete Product" : "ምርቱን ሰርዝ"}</button>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function updateQty(id, delta) {
+  const next = (cart[id] || 0) + delta;
+  if (next <= 0) delete cart[id];
+  else cart[id] = next;
+  syncCart();
+  renderProducts();
+}
+
+function removeOrderItem(id) {
+  delete cart[id];
+  syncCart();
+  renderProducts();
+}
+
+function syncCart() {
+  let count = 0;
+  let total = 0;
+  const lines = [];
+  const listEl = document.getElementById("orderItemsList");
+  const rowsHtml = [];
+
+  Object.entries(cart).forEach(([id, qty]) => {
+    const p = state.products.find(x => Number(x.id) === Number(id));
+    if (p && qty > 0) {
+      count += qty;
+      const lineTotal = p.price * qty;
+      total += lineTotal;
+      const label = `${qty}x ${lang === "en" ? p.name : p.am}`;
+      lines.push(`${label} (${lineTotal} ETB)`);
+      rowsHtml.push(`
+        <div class="order-item-row">
+          <span>${label} — <b>${lineTotal} ${lang === "en" ? "ETB" : "ብር"}</b></span>
+          <button type="button" class="remove-item-btn" onclick="removeOrderItem(${p.id})" title="Remove">✕</button>
+        </div>
+      `);
+    }
+  });
+
+  if (rowsHtml.length > 0) {
+    listEl.innerHTML = rowsHtml.join("");
+  } else {
+    listEl.innerHTML = `<div class="empty-order-note">${lang === "en" ? "No items added yet. Click + Add on any product above or type manually below." : "ገና ምርት አልተጨመረም። ከላይ ባሉት ምርቶች + ጨምር ይጫኑ ወይም ከታች ይጻፉ።"}</div>`;
+  }
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("orderTotal").textContent = `${total} ${lang === "en" ? "ETB" : "ብር"}`;
+  document.getElementById("orderItems").value = lines.length > 0 ? lines.join(", ") : "";
+}
+
+document.getElementById("paymentPhoto").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  const previewWrap = document.getElementById("paymentPhotoPreview");
+  const previewImg = document.getElementById("paymentPhotoImg");
+  const previewName = document.getElementById("paymentPhotoName");
+  if (!file) {
+    paymentPhotoFileName = "";
+    paymentPhotoDataUrl = "";
+    previewWrap.classList.remove("active");
+    return;
+  }
+  paymentPhotoFileName = file.name;
+  previewName.textContent = file.name;
+  try {
+    paymentPhotoDataUrl = await fileToCompressedDataUrl(file, 700, 0.7);
+    previewImg.src = paymentPhotoDataUrl;
+    previewWrap.classList.add("active");
+  } catch (err) {
+    console.error("Image preview error:", err);
+  }
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
+  renderProducts();
+});
+clearSearchBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  clearSearchBtn.classList.remove("visible");
+  renderProducts();
+  searchInput.focus();
+});
+
+// --- ADMIN LOGIN & CONTROLS ---
+const pinModal = document.getElementById("pinModal");
+const pinForm = document.getElementById("pinForm");
+const pinInput = document.getElementById("pinInput");
+const pinError = document.getElementById("pinError");
+
+function openAdminLoginModal() {
+  if (adminRole) {
+    document.getElementById("adminBar").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  pinError.textContent = "";
+  pinInput.value = "";
+  pinModal.classList.add("open");
+  pinInput.focus();
+}
+
+function checkSecretAdminHash() {
+  if (window.location.hash === SECRET_ADMIN_HASH && !adminRole) {
+    openAdminLoginModal();
+  }
+}
+
+document.getElementById("closePinModal").onclick = () => {
+  pinModal.classList.remove("open");
+  if (window.location.hash === SECRET_ADMIN_HASH) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+};
+
+pinForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const pin = pinInput.value.trim();
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin })
+    });
+    if (!res.ok) {
+      pinError.textContent = lang === "en" ? "Incorrect PIN." : "የተሳሳተ PIN ነው።";
+      return;
+    }
+    const data = await res.json();
+    adminRole = data.role;
+    currentAdminPin = pin;
+    pinModal.classList.remove("open");
+    if (window.location.hash === SECRET_ADMIN_HASH) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    document.body.classList.add("admin-mode");
+    document.getElementById("adminBar").classList.add("active");
+    document.getElementById("roleBadge").textContent = adminRole === "owner" ? "OWNER MODE" : "CO-ADMIN MODE";
+    document.getElementById("openSettingsBtn").style.display = adminRole === "owner" ? "inline-block" : "none";
+    renderProducts();
+  } catch (err) {
+    pinError.textContent = "Server connection error.";
+  }
+});
+
+document.getElementById("logoutAdminBtn").onclick = () => {
+  adminRole = null;
+  currentAdminPin = "";
+  document.body.classList.remove("admin-mode");
+  document.getElementById("adminBar").classList.remove("active");
+  renderProducts();
+};
+
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "l") {
+    e.preventDefault();
+    openAdminLoginModal();
+  }
+});
+window.addEventListener("hashchange", checkSecretAdminHash);
+
+async function adjustPrice(id, diff) {
+  const p = state.products.find(x => Number(x.id) === Number(id));
+  if (!p) return;
+  const newPrice = Math.max(0, Number(p.price) + diff);
+  await setExactPrice(id, newPrice);
+}
+
+async function setExactPrice(id, val) {
+  const newPrice = Math.max(0, Number(val) || 0);
+  await fetch(`/api/products/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentAdminPin },
+    body: JSON.stringify({ price: newPrice })
+  });
+  await loadStoreFromBackend();
+}
+
+async function deleteProduct(id) {
+  if (adminRole !== "owner") return;
+  await fetch(`/api/products/${id}`, {
+    method: 'DELETE',
+    headers: { 'x-admin-pin': currentAdminPin }
+  });
+  delete cart[id];
+  await loadStoreFromBackend();
+}
+
+function triggerPhotoUpload(id) {
+  editingPhotoId = id;
+  document.getElementById("hiddenPhotoInput").click();
+}
+
+document.getElementById("hiddenPhotoInput").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file || !editingPhotoId) return;
+  const compressed = await fileToCompressedDataUrl(file, 650, 0.72);
+  await fetch(`/api/products/${editingPhotoId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentAdminPin },
+    body: JSON.stringify({ image: compressed })
+  });
+  e.target.value = "";
+  await loadStoreFromBackend();
+});
+
+// Add Product Modal
+document.getElementById("openAddModalBtn").onclick = () => document.getElementById("addModal").classList.add("open");
+document.getElementById("closeAddModal").onclick = () => document.getElementById("addModal").classList.remove("open");
+
+document.getElementById("addProductForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  let imageData = "";
+  const file = document.getElementById("newPhotoFile").files[0];
+  if (file) {
+    imageData = await fileToCompressedDataUrl(file, 650, 0.72);
+  }
+
+  await fetch('/api/products', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentAdminPin },
+    body: JSON.stringify({
+      name: document.getElementById("newNameEn").value,
+      am: document.getElementById("newNameAm").value,
+      cat: document.getElementById("newCat").value,
+      price: Number(document.getElementById("newPrice").value) || 0,
+      desc: document.getElementById("newDescEn").value || "Everyday LUMORA essential.",
+      amd: document.getElementById("newDescAm").value || "የዕለት ተዕለት የLUMORA ምርት።",
+      image: imageData
+    })
+  });
+
+  e.target.reset();
+  document.getElementById("addModal").classList.remove("open");
+  await loadStoreFromBackend();
+});
+
+// Settings Modal
+document.getElementById("openSettingsBtn").onclick = () => {
+  if (adminRole !== "owner") return;
+  document.getElementById("setWhatsapp").value = state.settings.whatsapp || "";
+  document.getElementById("setTelegram").value = state.settings.telegram || "";
+  document.getElementById("setInstagram").value = state.settings.instagram || "";
+  document.getElementById("setYoutube").value = state.settings.youtube || "";
+  document.getElementById("setFacebook").value = state.settings.facebook || "";
+  document.getElementById("setEmail").value = state.settings.email || "";
+  document.getElementById("setLocation").value = state.settings.location || "";
+  document.getElementById("setPaymentAccounts").value = state.settings.paymentAccounts || "";
+  document.getElementById("setDeliveryInfo").value = state.settings.deliveryInfo || "";
+  document.getElementById("setOwnerPin").value = "";
+  document.getElementById("setCoAdminPin").value = "";
+  document.getElementById("settingsModal").classList.add("open");
+};
+document.getElementById("closeSettingsModal").onclick = () => document.getElementById("settingsModal").classList.remove("open");
+
+document.getElementById("settingsForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const newOwnerPin = document.getElementById("setOwnerPin").value.trim();
+  const payload = {
+    whatsapp: document.getElementById("setWhatsapp").value.trim(),
+    telegram: document.getElementById("setTelegram").value.trim(),
+    instagram: document.getElementById("setInstagram").value.trim(),
+    youtube: document.getElementById("setYoutube").value.trim(),
+    facebook: document.getElementById("setFacebook").value.trim(),
+    email: document.getElementById("setEmail").value.trim(),
+    location: document.getElementById("setLocation").value.trim(),
+    paymentAccounts: document.getElementById("setPaymentAccounts").value.trim(),
+    deliveryInfo: document.getElementById("setDeliveryInfo").value.trim(),
+    ownerPin: newOwnerPin,
+    coAdminPin: document.getElementById("setCoAdminPin").value.trim()
+  };
+
+  const res = await fetch('/api/settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentAdminPin },
+    body: JSON.stringify(payload)
+  });
+
+  if (res.ok && newOwnerPin) currentAdminPin = newOwnerPin;
+  document.getElementById("settingsModal").classList.remove("open");
+  await loadStoreFromBackend();
+  document.getElementById("formMessage").textContent = lang === "en" ? "Settings saved to Turso Cloud!" : "ቅንብሮች በTurso Cloud ላይ ተቀምጠዋል!";
+});
+
+// Orders Modal (Admin View)
+document.getElementById("openOrdersBtn").onclick = async () => {
+  document.getElementById("ordersModal").classList.add("open");
+  const container = document.getElementById("ordersContainer");
+  container.innerHTML = "Loading orders...";
+  const res = await fetch('/api/orders', { headers: { 'x-admin-pin': currentAdminPin } });
+  const orders = await res.json();
+  if (!Array.isArray(orders) || !orders.length) {
+    container.innerHTML = "<p>No orders yet.</p>";
+    return;
+  }
+  container.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-card-head">
+        <b>Order #${o.id} — ${o.customer_name} (${o.phone})</b>
+        <span class="status-pill">${o.status}</span>
+      </div>
+      <div><b>Items:</b> ${o.items_summary} ${o.manual_notes ? `(${o.manual_notes})` : ''}</div>
+      <div><b>Total:</b> ${o.total_amount} ETB | <b>Payment:</b> ${o.payment_method} (${o.is_paid ? 'PAID' : 'UNPAID'})</div>
+      ${o.payment_ref ? `<div><b>Ref:</b> ${o.payment_ref}</div>` : ''}
+      ${o.delivery_address ? `<div><b>Address:</b> ${o.delivery_address}</div>` : ''}
+      ${o.payment_photo_data ? `<div style="margin-top:8px"><img src="${o.payment_photo_data}" alt="Receipt" style="max-width:180px;border-radius:8px;border:1px solid #d5e4d7"></div>` : ''}
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="abtn" style="padding:4px 10px;font-size:11px" onclick="updateOrderStatus(${o.id}, 'Confirmed')">✓ Confirm</button>
+        <button type="button" class="abtn primary" style="padding:4px 10px;font-size:11px" onclick="updateOrderStatus(${o.id}, 'Delivered')">🚚 Delivered</button>
+        ${adminRole === "owner" ? `<button type="button" class="abtn danger" style="padding:4px 10px;font-size:11px" onclick="deleteOrder(${o.id})">🗑️ Delete</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+};
+document.getElementById("closeOrdersModal").onclick = () => document.getElementById("ordersModal").classList.remove("open");
+
+async function updateOrderStatus(orderId, status) {
+  await fetch(`/api/orders/${orderId}/status`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentAdminPin },
+    body: JSON.stringify({ status })
+  });
+  document.getElementById("openOrdersBtn").click();
+}
+
+async function deleteOrder(orderId) {
+  await fetch(`/api/orders/${orderId}`, {
+    method: 'DELETE',
+    headers: { 'x-admin-pin': currentAdminPin }
+  });
+  document.getElementById("openOrdersBtn").click();
+}
+
+// Filters & Language
+document.querySelectorAll(".fchip").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".fchip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderProducts();
+  };
+});
+
+document.querySelectorAll(".cat").forEach(card => {
+  card.onclick = () => {
+    activeFilter = card.dataset.cat;
+    document.querySelectorAll(".fchip").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
+    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    renderProducts();
+  };
+});
+
+document.getElementById("langBtn").onclick = () => {
+  lang = lang === "en" ? "am" : "en";
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = lang === "en" ? "አማ" : "EN";
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.innerHTML = el.dataset[lang];
+  });
+  renderProducts();
+  syncCart();
+};
+
+document.getElementById("navCartBtn").onclick = () => {
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+};
+
+function buildOrderText(orderId = "") {
+  const name = document.getElementById("customer").value;
+  const phone = document.getElementById("phone").value;
+  const items = document.getElementById("orderItems").value;
+  const total = document.getElementById("orderTotal").textContent;
+  const payment = document.querySelector('input[name="payment"]:checked')?.value || "Not selected";
+  const isPaid = document.getElementById("paidConfirmCheckbox").checked;
+  const paymentStatus = isPaid ? "PAID (ተከፍሏል)" : "PENDING (አልተከፈለም)";
+  const paymentRef = document.getElementById("paymentRef").value.trim() || "N/A";
+  const photoInfo = paymentPhotoFileName || "No photo attached";
+  const address = document.getElementById("address").value;
+  const deliveryNote = state.settings.deliveryInfo || "";
+  const header = orderId ? `LUMORA ORDER #${orderId}` : `LUMORA ORDER`;
+  return `${header}
+Name: ${name}
+Phone: ${phone}
+Items: ${items}
+Total: ${total}
+Payment: ${payment}
+Payment Status: ${paymentStatus}
+Payment Ref: ${paymentRef}
+Payment Photo: ${photoInfo}
+Address: ${address}
+Delivery Info: ${deliveryNote}`;
+}
+
+document.getElementById("orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("submitOrderBtn");
+  btn.disabled = true;
+
+  let orderId = "";
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: document.getElementById("customer").value,
+        phone: document.getElementById("phone").value,
+        itemsSummary: document.getElementById("orderItems").value,
+        total: Number(document.getElementById("orderTotal").textContent.replace(/\D/g, '')) || 0,
+        payment: document.querySelector('input[name="payment"]:checked')?.value || 'Not selected',
+        paymentRef: document.getElementById("paymentRef").value.trim(),
+        paymentPhotoData: paymentPhotoDataUrl,
+        isPaid: document.getElementById("paidConfirmCheckbox").checked,
+        address: document.getElementById("address").value
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      orderId = data.orderId;
+    }
+  } catch (err) {
+    console.error("Order save error:", err);
+  }
+
+  btn.disabled = false;
+  const msg = buildOrderText(orderId);
+  const wa = formatWhatsappContact(state.settings.whatsapp);
+  if (wa.display) {
+    window.open(`${wa.url}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+  document.getElementById("formMessage").textContent = lang === "en"
+    ? `Order #${orderId} saved to Turso Cloud!`
+    : `ትዕዛዝ #${orderId} በTurso Cloud ውስጥ በትክክል ተመዝግቧል!`;
+});
+
+document.getElementById("downloadReceiptBtn").onclick = () => {
+  const blob = new Blob([buildOrderText()], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "LUMORA-order.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById("year").textContent = new Date().getFullYear();
+loadStoreFromBackend();
+checkSecretAdminHash();
+</script>
+</body>
+</html>
